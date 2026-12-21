@@ -163,7 +163,7 @@ def voice_margin(vst, fst, W, win=.1):
             a, b = int(t * sr), int(min(w['end'], t + win) * sr)
             if b - a > 400 and b <= len(v):
                 vr = np.sqrt(np.mean(v[a:b] ** 2)) + 1e-9; xr = np.sqrt(np.mean(x[a:b] ** 2)) + 1e-9
-                if vr > 10 ** (-35 / 20): out.append((20 * np.log10(vr / xr), t, 20 * np.log10(vr)))
+                if vr > 10 ** (-35 / 20): out.append((min(60.0, 20 * np.log10(vr / xr)), t, 20 * np.log10(vr)))   # 60 = no audible FX
             t += win
     if out:   # keep the voiced core of each word (within 12 dB of the voice's loud level); breaths read as false alarms
         top = float(np.percentile([o[2] for o in out], 90)); out = [o for o in out if o[2] > top - 12]
