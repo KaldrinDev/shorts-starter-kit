@@ -1,0 +1,83 @@
+# Example episode: renders with the placeholder set, character and props.
+#   python make_episode.py example --fake-voice     (no voice, layout test; works before you have a Fish key)
+#   python make_episode.py example                  (real voice: needs .env + voice.json voice id)
+title: Why an octopus has three hearts
+hook: An octopus has three hearts... and one of them stops when it swims.
+thumb_title: Three hearts, blue blood
+thumb_accent: blue
+thumb: { line: 1, at: 0.85 }
+post_caption: Three hearts, blue blood, and a heart that quits mid-swim. The octopus is stranger than you think.
+description: Why octopuses have three hearts, why their blood is blue, and why they would rather crawl than swim.
+hashtags: ['#octopus', '#ocean', '#animalfacts', '#science', '#shorts']
+music: on
+cast:
+  bot: { kind: block }
+sources:
+  - claim: Octopuses have three hearts; two pump blood through the gills, one pumps it to the rest of the body.
+    refs:
+      - https://www.livescience.com/how-many-hearts-does-an-octopus-have
+      - https://www.smithsonianmag.com/science-nature/ten-curious-facts-about-octopuses-7625828/
+  - claim: Their blood is blue because it carries oxygen with hemocyanin, a copper-based protein.
+    refs:
+      - https://www.smithsonianmag.com/science-nature/ten-curious-facts-about-octopuses-7625828/
+      - https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/
+  - claim: The main (systemic) heart stops beating while an octopus swims, which is one reason they mostly crawl.
+    refs:
+      - https://www.livescience.com/how-many-hearts-does-an-octopus-have
+      - https://www.smithsonianmag.com/science-nature/ten-curious-facts-about-octopuses-7625828/
+lines:
+  - say: "[whispering] An octopus has three hearts... [break] and one of them STOPS when it swims."
+    set: studio
+    camera: push_fast
+    chars: [{ who: bot, spot: left, face: surprised, action: { action: enter, from: left } }]
+    props: [{ name: question, spot: right, s: .8, pop: hearts, float: true }]
+    emphasis: [three]
+  - say: "[curious] So why would one animal need three?"
+    set: studio
+    light: warm
+    camera: drift
+    transition: zoom
+    chars: [{ who: bot, spot: center, face: worried, action: tilt }]
+  - say: "[excited] Two small hearts push blood through the gills, where it picks up oxygen."
+    set: studio
+    camera: pan_right
+    transition: slide
+    props: [{ name: counter, spot: high, value: 2, from: 0, count: Two, label: gill hearts }]
+    chars: [{ who: bot, spot: left, s: .8, face: happy, action: point }]
+  - say: "[serious] The third, the big one, pumps that blood to the rest of the body."
+    set: studio
+    set_opts: { word: BODY }
+    camera: { move: push, punch: true, at: big }
+    props: [{ name: counter, spot: high, value: 1, from: 0, count: third, label: body heart }]
+    emphasis: [big]
+  - say: "[curious] And the blood itself? [break] It's BLUE."
+    set: studio
+    light: night
+    camera: tilt_up
+    transition: flash
+    chars: [{ who: bot, spot: center, face: surprised, action: jump, at: blue }]
+    emphasis: [blue]
+  - say: "[excited] It carries oxygen with copper instead of iron, which works better in cold, deep water."
+    set: studio
+    light: night
+    camera: parallax
+    props: [{ name: card, spot: card, title: Copper, text: "hemocyanin, not hemoglobin", pop: copper }]
+  - say: "[serious] But here's the catch... [break] when an octopus swims, that main heart stops beating."
+    set: studio
+    camera: { move: shake, at: stops }
+    transition: black
+    set_opts: { word: STOP }
+    chars: [{ who: bot, spot: center, face: worried, action: { action: shake, at: stops } }]
+    sfx: [{ name: impact, at: stops }]
+  - say: "[curious] That's why most octopuses would rather crawl than swim."
+    set: studio
+    light: warm
+    camera: pan_left
+    transition: wipe
+    chars: [{ who: bot, spot: left, s: .85, face: happy, action: { action: walk, to: 760, dur: 2 } }]
+    props: [{ name: arrow, spot: high, draw: crawl }]
+cta:
+  say: "[curious] Which animal fact should I explain next? [break] Tell me in the comments."
+  set: studio
+  camera: drift
+  transition: crossfade

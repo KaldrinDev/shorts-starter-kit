@@ -1,0 +1,11 @@
+# secrets
+.env
+# renders and caches
+episodes/*/out/
+out/
+*.mp4
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db

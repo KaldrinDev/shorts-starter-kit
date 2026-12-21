@@ -1,0 +1,13 @@
+{
+  "voice": "",
+  "name": "",
+  "model": "s2.1-pro",
+  "speed": 1.0,
+  "atempo": 1.0,
+  "temperature": 1.0,
+  "top_p": 0.85,
+  "take": 0,
+  "whisper_model": "medium.en",
+  "pronounce": {},
+  "notes": "voice = your Fish Audio voice id (the long id on the voice's page at fish.audio). Keep speed near 1.0 and fit the length by changing the word count, not by speeding the voice up. take = which render to keep (change it to get a fresh read of the same script). pronounce = spoken-only respellings, e.g. {\"Nguyen\": \"Win\"}; captions keep the real spelling."
+}
